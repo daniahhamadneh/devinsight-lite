@@ -1,0 +1,37 @@
+POST /users {"username": "rana", "role": "reporter"}
+-> 201 {"id":1,"username":"rana","role":"reporter"}
+
+POST /users {"username": "sami", "role": "developer"}
+-> 201 {"id":2,"username":"sami","role":"developer"}
+
+POST /issues {"reporter_id": 1, "title": "Login button does not respond"}
+-> 201 {"id":1,"reporter_id":1,"assignee_id":null,"title":"Login button does not respond","description":"","priority":"medium","suggested_priority":null,"status":"open","created_at":"2026-12-25T14:20:21.380764Z","updated_at":"2026-12-25T14:20:21.380769Z"}
+
+--- server restarted ---
+
+GET /issues/1
+-> 200 {"id":1,"reporter_id":1,"assignee_id":null,"title":"Login button does not respond","description":"","priority":"medium","suggested_priority":null,"status":"open","created_at":"2026-12-25T14:20:21.380764Z","updated_at":"2026-12-25T14:20:21.380769Z"}
+
+GET /issues?q=login&status=open
+-> 200 [{"id":1,"reporter_id":1,"assignee_id":null,"title":"Login button does not respond","description":"","priority":"medium","suggested_priority":null,"status":"open","created_at":"2026-12-25T14:20:21.380764Z","updated_at":"2026-12-25T14:20:21.380769Z"}]
+
+PATCH /issues/1 {"priority": "high", "assignee_id": 2, "status": "in_progress"}
+-> 200 {"id":1,"reporter_id":1,"assignee_id":2,"title":"Login button does not respond","description":"","priority":"high","suggested_priority":null,"status":"in_progress","created_at":"2026-12-25T14:20:21.380764Z","updated_at":"2026-12-25T14:20:22.194383Z"}
+
+POST /issues {"reporter_id": 1, "title": "   "}
+-> 422 {"detail":[{"type":"string_too_short","loc":["body","title"],"msg":"String should have at least 1 character","input":"   ","ctx":{"min_length":1}}]}
+
+POST /issues {"reporter_id": 1, "title": "x", "status": "closed"}
+-> 422 {"detail":[{"type":"extra_forbidden","loc":["body","status"],"msg":"Extra inputs are not permitted","input":"closed"}]}
+
+PATCH /issues/1 {"status": "open"}
+-> 409 {"detail":"cannot change status from in_progress to open"}
+
+GET /issues/999
+-> 404 {"detail":"issue not found"}
+
+DELETE /issues/1
+-> 204 
+
+GET /issues/1
+-> 404 {"detail":"issue not found"}

@@ -6,6 +6,8 @@
 
 **Week 02:** [Requirements and design](docs/week02/README.md)
 
+**Week 03:** [Backend and database](docs/week03.md)
+
 Reads software issue records from JSON, validates them, searches and sorts them, and prints a summary.
 All records are fictional.
 

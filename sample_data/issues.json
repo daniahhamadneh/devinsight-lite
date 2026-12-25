@@ -1,0 +1,7 @@
+[
+  {"id": 101, "title": "Login button does not respond", "priority": "high", "status": "open"},
+  {"id": 102, "title": "Typo on the settings page", "priority": "low", "status": "closed"},
+  {"id": 103, "title": "App crashes when uploading a large file", "priority": "critical", "status": "in_progress"},
+  {"id": 104, "title": "Slow search results", "priority": "medium", "status": "open"},
+  {"id": 105, "title": "Password reset email not sent", "priority": "high", "status": "open"}
+]

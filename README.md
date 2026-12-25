@@ -1,7 +1,10 @@
 # DevInsight AI Lite – Week 01: Python Issue-Processing Utility
 
-**Students:** Daniah Hamadneh  – GitHub: daniahhamadneh (https://github.com/daniahhamadneh) 
+**Student:** Daniah Hamadneh  – GitHub: daniahhamadneh (https://github.com/daniahhamadneh) 
+
 **This week's work:** https://github.com/daniahhamadneh/devinsight-lite01
+
+**Week 02:** [Requirements and design](docs/week02/README.md)
 
 Reads software issue records from JSON, validates them, searches and sorts them, and prints a summary.
 All records are fictional.
@@ -9,18 +12,15 @@ All records are fictional.
 ## Requirements
 Python 3.10 or newer. No external packages.
 
-## Setup
-```bash
+## Setup (Windows PowerShell)
 python -m venv .venv
 # Windows (PowerShell)
 .venv\Scripts\Activate.ps1
-# Linux / macOS
-source .venv/bin/activate
-```
-In VS Code: `Ctrl+Shift+P` > *Python: Select Interpreter* > `.venv`.
+In VS Code: Ctrl+Shift+P > Python: Select Interpreter > .venv.
+
 
 ## Run
-```bash
+```powershell
 python src/main.py sample_data/issues.json
 python src/main.py sample_data/issues.json --search login --sort title
 python src/main.py sample_data/issues.json --id 103

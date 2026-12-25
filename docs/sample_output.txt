@@ -1,0 +1,95 @@
+$ python src/main.py sample_data/issues.json
+
+== Issues sorted by priority ==
+#103  [critical] [in_progress] App crashes when uploading a large file
+#101  [high    ] [open       ] Login button does not respond
+#105  [high    ] [open       ] Password reset email not sent
+#104  [medium  ] [open       ] Slow search results
+#102  [low     ] [closed     ] Typo on the settings page
+
+== Summary ==
+Valid issues: 5
+By priority:  low=1, medium=1, high=2, critical=1
+By status:    open=3, in_progress=1, closed=1
+High/critical not closed: 3
+
+$ python src/main.py sample_data/issues.json --search login --sort title
+
+== Search 'login' ==
+#101  [high    ] [open       ] Login button does not respond
+
+== Issues sorted by title ==
+#103  [critical] [in_progress] App crashes when uploading a large file
+#101  [high    ] [open       ] Login button does not respond
+#105  [high    ] [open       ] Password reset email not sent
+#104  [medium  ] [open       ] Slow search results
+#102  [low     ] [closed     ] Typo on the settings page
+
+== Summary ==
+Valid issues: 5
+By priority:  low=1, medium=1, high=2, critical=1
+By status:    open=3, in_progress=1, closed=1
+High/critical not closed: 3
+
+$ python src/main.py sample_data/issues.json --id 103
+
+== Lookup id 103 ==
+#103  [critical] [in_progress] App crashes when uploading a large file
+
+== Issues sorted by priority ==
+#103  [critical] [in_progress] App crashes when uploading a large file
+#101  [high    ] [open       ] Login button does not respond
+#105  [high    ] [open       ] Password reset email not sent
+#104  [medium  ] [open       ] Slow search results
+#102  [low     ] [closed     ] Typo on the settings page
+
+== Summary ==
+Valid issues: 5
+By priority:  low=1, medium=1, high=2, critical=1
+By status:    open=3, in_progress=1, closed=1
+High/critical not closed: 3
+
+$ python src/main.py sample_data/invalid_issues.json
+== Rejected records ==
+Record 2: title is missing or empty
+Record 3: repeated id 201
+Record 4: invalid priority 'urgent' (allowed: low, medium, high, critical)
+Record 5: id must be a positive integer, got '204'
+Record 6: invalid status 'done' (allowed: open, in_progress, closed)
+Record 7: record must be a JSON object
+
+== Issues sorted by priority ==
+#201  [medium  ] [open       ] Valid record kept
+
+== Summary ==
+Valid issues: 1
+By priority:  low=0, medium=1, high=0, critical=0
+By status:    open=1, in_progress=0, closed=0
+High/critical not closed: 0
+
+$ python src/main.py sample_data/empty.json
+
+== Issues sorted by priority ==
+No issues found.
+
+== Summary ==
+Valid issues: 0
+By priority:  low=0, medium=0, high=0, critical=0
+By status:    open=0, in_progress=0, closed=0
+High/critical not closed: 0
+
+$ python src/main.py sample_data/broken.json
+Error: invalid JSON in sample_data/broken.json (line 2): Expecting property name enclosed in double quotes
+
+$ python -m unittest discover tests -v
+test_empty_list (test_issues.IssueTests.test_empty_list) ... ok
+test_invalid_records_are_rejected (test_issues.IssueTests.test_invalid_records_are_rejected) ... ok
+test_missing_file (test_issues.IssueTests.test_missing_file) ... ok
+test_repeated_id (test_issues.IssueTests.test_repeated_id) ... ok
+test_search_sort_and_lookup (test_issues.IssueTests.test_search_sort_and_lookup) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.000s
+
+OK
+

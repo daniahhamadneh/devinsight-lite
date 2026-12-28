@@ -2,7 +2,7 @@
 
 **Student:** Daniah Hamadneh  – GitHub: daniahhamadneh (https://github.com/daniahhamadneh) 
 
-**This week's work:** https://github.com/daniahhamadneh/devinsight-lite01
+**Week 01:** https://github.com/daniahhamadneh/devinsight-lite01
 
 **Week 02:** [Requirements and design](docs/week02/README.md)
 

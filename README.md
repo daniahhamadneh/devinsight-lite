@@ -1,4 +1,4 @@
-# DevInsight AI Lite – Week 01: Python Issue-Processing Utility
+# DevInsight AI Lite: Python Issue-Processing Utility
 
 **Student:** Daniah Hamadneh  – GitHub: daniahhamadneh (https://github.com/daniahhamadneh) 
 

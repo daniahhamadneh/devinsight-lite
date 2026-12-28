@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="h3">New issue</h1>
+<form method="post">
+  <label class="form-label" for="username">Your username (at least 3 characters)</label>
+  <input class="form-control mb-3" id="username" name="username" minlength="3" maxlength="50" required value="{{ form.username }}">
+  <label class="form-label" for="title">Title</label>
+  <input class="form-control mb-3" id="title" name="title" maxlength="120" required value="{{ form.title }}">
+  <label class="form-label" for="description">Description</label>
+  <textarea class="form-control mb-3" id="description" name="description" maxlength="2000" rows="4">{{ form.description }}</textarea>
+  <button class="btn btn-primary">Create</button>
+  <a class="btn btn-link" href="/">Cancel</a>
+</form>
+{% endblock %}

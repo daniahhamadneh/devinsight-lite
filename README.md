@@ -8,6 +8,29 @@
 
 **Week 03:** [Backend and database](docs/week03.md)
 
+## Week 04 Screenshots
+
+### 1. Create
+![Create](docs/screenshots/1-create.png)
+
+### 2. Edit
+![Edit](docs/screenshots/2-edit.png)
+
+### 3. Status update
+![Status](docs/screenshots/3-status.png)
+
+### 4. Filter
+![Filter](docs/screenshots/4-filter.png)
+
+### 5. Error message
+![Error](docs/screenshots/5_error.png)
+
+### 6. Mobile view
+![Mobile](docs/screenshots/6-mobile.png)
+
+### 7. Empty state
+![Empty state](docs/screenshots/7-empty.png)
+
 Reads software issue records from JSON, validates them, searches and sorts them, and prints a summary.
 All records are fictional.
 

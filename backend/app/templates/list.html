@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<form class="row g-2 mb-3" method="get">
+  <div class="col-12 col-md-5"><label class="form-label" for="q">Search title</label>
+    <input class="form-control" id="q" name="q" value="{{ q }}"></div>
+  {% for name, options, chosen in [("status", statuses, status), ("priority", priorities, priority)] %}
+  <div class="col-6 col-md-2"><label class="form-label" for="{{ name }}">{{ name|title }}</label>
+    <select class="form-select" id="{{ name }}" name="{{ name }}">
+      <option value="">All</option>
+      {% for o in options %}<option value="{{ o }}" {{ "selected" if o == chosen }}>{{ o }}</option>{% endfor %}
+    </select></div>
+  {% endfor %}
+  <div class="col-12 col-md-3 d-flex align-items-end gap-2">
+    <button class="btn btn-primary">Apply</button><a class="btn btn-outline-secondary" href="/">Clear</a></div>
+</form>
+{% if issues %}
+<div class="table-responsive">
+  <table class="table table-hover bg-white">
+    <thead><tr><th>ID</th><th>Title</th><th>Priority</th><th>Status</th></tr></thead>
+    <tbody>
+      {% for i in issues %}
+      <tr><td>{{ i.id }}</td><td><a href="/view/{{ i.id }}">{{ i.title }}</a></td>
+        <td>{{ i.priority }}</td><td><span class="badge text-bg-secondary">{{ i.status }}</span></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% else %}
+<div class="alert alert-info">No issues found.</div>
+{% endif %}
+{% endblock %}

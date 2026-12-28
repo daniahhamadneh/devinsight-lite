@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from typing import Annotated
 
 from fastapi import Depends, FastAPI, HTTPException, Path, Query
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
@@ -28,8 +28,10 @@ IssueId = Annotated[int, Path(gt=0, le=2**63 - 1)]
 
 
 @app.exception_handler(SQLAlchemyError)
-def database_error(_request, error):
+def database_error(request, error):
     logging.error("Database error: %s", error)  # details stay in the server log
+    if "text/html" in request.headers.get("accept", ""):
+        return HTMLResponse("<h1>Server error</h1><p>Please try again.</p><a href='/'>Home</a>", 500)
     return JSONResponse(status_code=500, content={"detail": "database error"})
 
 
@@ -105,3 +107,8 @@ def update_issue(issue_id: IssueId, data: schemas.IssueUpdate, session: DB):
 def delete_issue(issue_id: IssueId, session: DB):
     session.delete(find_issue(session, issue_id))
     session.commit()
+
+
+from .web import router  # noqa: E402  (web pages reuse the functions above)
+
+app.include_router(router)
